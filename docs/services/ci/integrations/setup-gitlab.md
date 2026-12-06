@@ -18,7 +18,7 @@ CodeMC allows to create new builds whenever commits are done to a connected GitL
 
 ## Setup a Commit Status
 
-You can add a Commit Status to your repository to display wether a build was successful or not when a commit was made. Full instructions are available on [GitLab](https://docs.gitlab.com/ee/integration/jenkins.html#configure-the-jenkins-project).
+You can add a Commit Status to your repository to display whether a build was successful or not when a commit was made. Full instructions are available on [GitLab](https://docs.gitlab.com/ee/integration/jenkins.html#configure-the-jenkins-project).
 To add a Commit status, follow these steps:
 
 1. In your Jenkins project, click on the :jenkins-settings: **Configure** tab.

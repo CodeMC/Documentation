@@ -1,6 +1,6 @@
 # Setup a Maven Build Job
 
-This page will explain to you how to setup a build job for your Maven Project.
+This page will explain to you how to set up a build job for your Maven Project.
 
 ## Creating the Job
 
@@ -21,13 +21,13 @@ We recommend to set the following settings for your project:
 1. In the :jenkins-source-code-management: **Source Code Management** Section, select **Git**
 2. Press **Add Repository**.
 3. Enter your repository's URL in the **Repository URL** field.
-4. If you only want specific branches to trigger a Build can you add a **Branch Specifier** by pressing **Add Brnach**, if there isn't already one set.
+4. If you only want specific branches to trigger a Build can you add a **Branch Specifier** by pressing **Add Branch**, if there isn't already one set.
 
 ### :jenkins-timer: Triggers
 
 /// info | This is optional
-You can setup automatic Builds for GitHub, GitLab, or any other supported Repository Host.  
-Tutorials can be found in the [Integration Pages](../integrations/index.md) of this documenation.
+You can set up automatic Builds for GitHub, GitLab, or any other supported Repository Host.  
+Tutorials can be found in the [Integration Pages](../integrations/index.md) of this documentation.
 ///
 
 1. In the :jenkins-timer: **Triggers** Section, check **Poll SCM**

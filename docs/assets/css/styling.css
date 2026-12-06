@@ -1,17 +1,167 @@
-:root > * {
-  --md-primary-fg-color: #0172ba;
+/* Look of codemc.io (Minimal Mistakes, dark skin): colours, fonts, header and footer. */
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 220;
+  --md-default-bg-color: #252a34;
+  --md-default-fg-color: rgba(234, 234, 234, 0.9);
+  --md-default-fg-color--light: rgba(234, 234, 234, 0.6);
+  --md-default-fg-color--lighter: rgba(234, 234, 234, 0.3);
+  --md-default-fg-color--lightest: rgba(234, 234, 234, 0.12);
+  --md-primary-fg-color: #252a34;
+  --md-primary-bg-color: #eaeaea;
+  --md-accent-fg-color: #00adb5;
+  --md-typeset-color: #eaeaea;
+  --md-typeset-a-color: #8cd2d5;
+  --md-code-bg-color: #1f242c;
+  --md-footer-bg-color: #1a1d24;
+  --md-footer-bg-color--dark: #1a1d24;
+  --md-footer-fg-color: #eaeaea;
+  --md-footer-fg-color--light: #eaeaea;
+  --md-footer-fg-color--lighter: rgba(234, 234, 234, 0.6);
+}
+
+:root {
+  --md-text-font-family: -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI", "Helvetica Neue",
+    "Lucida Grande", Arial, sans-serif;
+}
+
+/* Header: logo, site name and the codemc.io links, like the site's navbar. */
+.cm-header {
+  border-bottom: 1px solid #51555d;
+  box-shadow: none;
+}
+
+.cm-header .md-header__inner {
+  align-items: center;
+  height: 4.4rem;
 }
 
 .md-header__button.md-logo img {
-  height: 2.5rem;
+  height: 1.8rem;
   width: auto;
 }
 
-.md-nav__title > .md-nav__button.md-logo img {
-  height: 2.5rem;
-  width: auto;
+.cm-header__title {
+  margin-right: auto;
+  padding-left: 0.4rem;
+  color: #eaeaea;
+  font-size: 1.1rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-[dir="ltr"] .md-header__title {
-  margin-left: 0;
+.cm-header__nav {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cm-header__nav li {
+  display: inline-block;
+  margin-left: 2.2rem;
+}
+
+.cm-header__nav a {
+  color: #eaeaea;
+  font-size: 1.05rem;
+}
+
+.cm-header__nav a:hover {
+  color: #bbbbbb;
+}
+
+.cm-header__search {
+  color: #00adb5;
+}
+
+@media screen and (min-width: 60em) {
+  .cm-header__nav {
+    display: block;
+  }
+}
+
+/* Footer: two centred lines. */
+.cm-footer .md-footer-meta {
+  background-color: #1a1d24;
+}
+
+.cm-footer__inner {
+  padding: 1.6rem 0.8rem;
+  text-align: center;
+}
+
+.cm-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem 1.5rem;
+  font-size: 0.8rem;
+}
+
+.md-typeset .cm-footer__links a {
+  color: #eaeaea;
+  text-decoration: none;
+}
+
+.md-typeset .cm-footer__links a:hover {
+  color: #00adb5;
+}
+
+.cm-footer__sep {
+  width: 1px;
+  height: 1em;
+  background-color: #51555d;
+}
+
+.cm-footer__copyright {
+  margin-top: 0.75rem;
+  color: #eaeaea;
+  font-size: 0.7rem;
+}
+
+.md-typeset .cm-footer__copyright a {
+  color: inherit;
+}
+
+/* Search: an icon in the navbar, opening into a field when used. */
+@media screen and (min-width: 60em) {
+  .cm-header .md-search__inner {
+    width: 2.2rem;
+    transition: width 0.25s;
+  }
+
+  .cm-header .md-search__input::placeholder {
+    color: transparent;
+  }
+
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__inner {
+    width: 23.4rem;
+  }
+
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__input::placeholder {
+    color: var(--md-default-fg-color--light);
+  }
+
+  .cm-header .md-search__form {
+    background-color: transparent;
+  }
+
+  .cm-header .md-search__icon[for="__search"] {
+    color: #00adb5;
+  }
+}
+
+/* Headings like codemc.io. */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  color: #eaeaea;
+  font-weight: 700;
+}
+
+.md-typeset h2 {
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid #51555d;
 }

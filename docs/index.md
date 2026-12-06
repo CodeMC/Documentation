@@ -1,8 +1,8 @@
 # Welcome to CodeMC
 
-This site contains important pages around our CI site and how you can use it.
+This documentation explains how to use the CodeMC services: setting up your Jenkins jobs, connecting your Git repository and deploying to the Maven repository.
 
-## Jenkins Docs
+## Where to start
 
 <div class="grid cards" markdown>
 

@@ -1,12 +1,7 @@
-site_name: 'CodeMC Documentation'
+site_name: 'CodeMC Docs'
+site_url: 'https://docs.codemc.io/'
 site_description: 'Official documentation of CodeMC: free Jenkins CI and Maven repository hosting for open-source projects'
 site_author: 'Gabriele C. & Andre_601'
-
-copyright: >-
-  &copy; <a href="https://codemc.io">CodeMC</a> &middot;
-  <a href="https://codemc.io/privacy/">Privacy Policy</a> &middot;
-  <a href="https://codemc.io/cookies/">Cookie Policy</a> &middot;
-  <a href="mailto:info@codemc.io">info@codemc.io</a>
 
 docs_dir: docs/
 
@@ -47,7 +42,8 @@ not_in_nav: |
 
 theme:
   name: 'material'
-  # Overrides: a GitHub link that doesn't query the GitHub API.
+  # Overrides: header and footer matching codemc.io, and a GitHub link that doesn't query the
+  # GitHub API.
   custom_dir: theme
   # System fonts: nothing is loaded from Google Fonts.
   font: false
@@ -60,8 +56,6 @@ theme:
   features:
   - content.code.annotate
   - content.tooltips
-  - navigation.tabs
-  - navigation.tabs.sticky
   - navigation.sections
   - navigation.indexes
   icon:
@@ -84,13 +78,34 @@ extra_css:
   - 'assets/css/styling.css'
 
 extra:
-  social:
-    - icon: 'fontawesome/brands/github'
-      link: 'https://github.com/CodeMC/Documentation'
-    - icon: 'fontawesome/brands/discord'
-      link: 'https://discord.gg/AGcFMu6'
+  homepage: https://docs.codemc.io/
+  # Header and footer: the same links as codemc.io (_data/navigation.yml and _config.yml footer of
+  # CodeMC/codemc.io). Keep them in sync.
+  site_nav:
+    - title: Getting Started
+      url: https://codemc.io/#getting-started
+    - title: Resources
+      url: https://codemc.io/#resources
+    - title: Using our repository
+      url: https://codemc.io/#using-our-repository
+    - title: Meet the Team
+      url: https://codemc.io/#meet-the-team
+    - title: Docs
+      url: https://docs.codemc.io/
+  footer_links:
+    - title: Discord
+      icon: fontawesome/brands/discord
+      url: https://discord.gg/AGcFMu6
+    - title: GitHub
+      icon: fontawesome/brands/github
+      url: https://github.com/CodeMC
+    - title: Documentation
+      icon: fontawesome/solid/book
+      url: https://docs.codemc.io/
 
 plugins:
+  # Built-in search: the index is served by docs.codemc.io itself.
+  - search
   - git-revision-date-localized:
       enabled: true
       enable_creation_date: true

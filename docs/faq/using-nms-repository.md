@@ -9,7 +9,7 @@ To use the Repository, add the below displayed content to your `pom.xml` or `bui
 Press the :material-plus-circle: icon for extra info.
 ////
 
-```xml { .annotated title="pom.xml" }
+```xml { .annotate title="pom.xml" }
 <repositories>
   <repository>
     <id>codemc-nms-repository</id>
@@ -37,7 +37,7 @@ Press the :material-plus-circle: icon for extra info.
 Press the :material-plus-circle: icon for extra info.
 ////
 
-```groovy { .annotated title="build.gradle" }
+```groovy { .annotate title="build.gradle" }
 repositories {
     maven{ url = "https://repo.codemc.io/repository/nms/" }
 }
@@ -57,7 +57,7 @@ dependencies {
 Press the :material-plus-circle: icon for extra info.
 ////
 
-```kotlin { .annotated title="build.gradle.kts" }
+```kotlin { .annotate title="build.gradle.kts" }
 repositories {
     maven("https://repo.codemc.io/repository/nms/")
 }

@@ -1,0 +1,24 @@
+{#-
+  Footer like the one of codemc.io: two centred lines, the links (extra.footer_links and the
+  policies), then the copyright.
+-#}
+<footer class="md-footer cm-footer">
+  <div class="md-footer-meta md-typeset">
+    <div class="md-grid cm-footer__inner">
+      <nav class="cm-footer__links" aria-label="Footer">
+        {% for link in config.extra.footer_links %}
+          <a href="{{ link.url }}" rel="noopener"><span class="twemoji">{% include ".icons/" ~ link.icon ~ ".svg" %}</span> {{ link.title }}</a>
+        {% endfor %}
+        <span class="cm-footer__sep" aria-hidden="true"></span>
+        <a href="https://codemc.io/privacy/">Privacy Policy</a>
+        <a href="https://codemc.io/cookies/">Cookie Policy</a>
+        <a href="mailto:info@codemc.io"><span class="twemoji">{% include ".icons/fontawesome/solid/envelope.svg" %}</span> info@codemc.io</a>
+      </nav>
+      <div class="cm-footer__copyright">
+        &copy; {{ build_date_utc.strftime('%Y') }} <a href="https://codemc.io">CodeMC</a> &middot;
+        Built with <a href="https://www.mkdocs.org" rel="nofollow">MkDocs</a> &amp;
+        <a href="https://squidfunk.github.io/mkdocs-material/" rel="nofollow">Material for MkDocs</a>
+      </div>
+    </div>
+  </div>
+</footer>

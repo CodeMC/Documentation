@@ -1,6 +1,6 @@
 # FAQ
 
-This section of the Wiki contains common questions you may have.
+This section of the documentation contains common questions you may have.
 
 <div class="grid cards" markdown>
 
@@ -14,7 +14,7 @@ This section of the Wiki contains common questions you may have.
     
     ----
     
-    Answers to the question wether only MC related projects are allowed or not.
+    Answers to the question whether only MC related projects are allowed or not.
 
 -   ### [Why can I not access Job Configurations/Folders?](cannot-access-folders.md)
     

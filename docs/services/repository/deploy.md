@@ -1,7 +1,7 @@
 # Deploy to the repository
 When joining the CodeMC Project, your project gets its own repository on our [Maven repository](index.md), and your Jenkins folder gets a credential to deploy to it. The repository allows you to distribute your project for others to integrate into their own projects as a library, using their build management tools.
 
-We will explain how you can setup automatic deployments to the repository within this page.
+We will explain how you can set up automatic deployments to the repository within this page.
 
 /// warning | Important!
 Remember to follow our [Usage Guidelines](../../usage-guidelines.md) on how to use our services to not be punished.
@@ -11,7 +11,7 @@ Remember to follow our [Usage Guidelines](../../usage-guidelines.md) on how to u
 Before you can deploy your project to the repository, you will first need to do some preparations to ensure that everything will work as expected.
 
 ### Login
-You first need to login to your CodeMC Account and head towards the project you own that should have automatic deployments setup.
+You first need to login to your CodeMC Account and head towards the project you own that should have automatic deployments set up.
 
 ### Configure Project
 How you configure your project is slightly different depending on the build manager you use.
@@ -37,7 +37,7 @@ How you configure your project is slightly different depending on the build mana
 ///
 
 /// tab | :simple-apachemaven: Maven
-Unlike Gradle does Maven not require any particular preparations, as the Jenkins service will automatically inject the required username and password from its global configuration to use.
+Unlike Gradle, Maven needs no particular preparation: Jenkins automatically injects the username and password for your repository from its global Maven settings.
 
 Should you not have a Build task yet in your :jenkins-settings: **Build** section, follow these steps:
 
@@ -49,7 +49,7 @@ In case you already have a Build task, make sure that **Goals and options** incl
 ///
 
 ## Configure your Build files
-Once your Jenkins Project is ready can you update your `pom.xml`, `build.gradle` or `build.gradle.kts`, depending on the tool used.
+Once your Jenkins Project is ready, update your `pom.xml`, `build.gradle` or `build.gradle.kts`, depending on the tool used.
 
 /// warning | Deprecated: shared repositories
 The shared repositories `maven-releases` and `maven-snapshots` (server ids `codemc-releases` and `codemc-snapshots`) are deprecated: projects should deploy only to their own repository, `https://repo.codemc.io/repository/{username}/`, as shown below.
@@ -59,7 +59,7 @@ Deployments to the shared repositories are redirected to the personal repository
 
 /// tab | :simple-apachemaven: pom.xml
 Add or update the following section to your `pom.xml` file:
-```xml { .annotated title="pom.xml" }
+```xml { .annotate title="pom.xml" }
 <distributionManagement>
     <repository>
         <id>{username}</id> <!-- (1) -->
@@ -119,15 +119,17 @@ publishing {
 ```
 
 1. Replace `{username}` with your **lowercased** GitHub Username used to login to CodeMC.
-2.  You need to replace `GRADLE_PROJECT_MAVEN_USERNAME` and `GRADLE_PROJECT_MAVEN_PASSWORD` with the values you have defined in the [Prerequisites](#prerequisites) section of this page.  
+2.  Replace `GRADLE_PROJECT_MAVEN_USERNAME` and `GRADLE_PROJECT_MAVEN_PASSWORD` with the variable names you have defined in the [Prerequisites](#prerequisites) section of this page.  
     Do **NOT** directly set the username and password here, as it would allow anyone to take and use it!
 ///
 
 /// tab | :simple-kotlin: build.gradle.kts
-[:octicons-file-code-16: Source](https://github.com/Minecrell/ServerListPlus/blob/ef8cda91cc73a4599c359640c4e97dde9b699649/build.gradle.kts#L146-L178){ target="_blank" rel="nofollow" }
+//// info |
+Press the :material-plus-circle: icon for extra info.
+////
 
 Add or update the following parts:
-```kotlin { title="build.gradle.kts" }
+```kotlin { .annotate title="build.gradle.kts" }
 plugins {
     // Other plugins
     `maven-publish`
@@ -136,31 +138,32 @@ plugins {
 publishing {
     publications {
         create<MavenPublication>("mavenJava") {
-            groupId = project.group
+            groupId = project.group.toString()
             artifactId = "projectname"
-            version = project.version
-            
+            version = project.version.toString()
+
             from(components["java"])
         }
     }
-    
+
     repositories {
-        val mavenUrl: String? by project
-        val mavenSnapshotUrl: String? by project
-        
-        (if(version.toString().endsWith("SNAPSHOT")) mavenSnapshotUrl else mavenUrl)?.let { url ->
-            maven(url) {
-                val mavenUsername: String? by project
-                val mavenPassword: String? by project
-                if(mavenUsername != null && mavenPassword != null) {
-                    credentials {
-                        username = mavenUsername
-                        password = mavenPassword
-                    }
+        maven("https://repo.codemc.io/repository/{username}/") { // (1)
+            // (2)
+            val mavenUsername = System.getenv("GRADLE_PROJECT_MAVEN_USERNAME")
+            val mavenPassword = System.getenv("GRADLE_PROJECT_MAVEN_PASSWORD")
+
+            if (mavenUsername != null && mavenPassword != null) {
+                credentials {
+                    username = mavenUsername
+                    password = mavenPassword
                 }
             }
         }
     }
 }
 ```
+
+1. Replace `{username}` with your **lowercased** GitHub Username used to login to CodeMC.
+2.  Replace `GRADLE_PROJECT_MAVEN_USERNAME` and `GRADLE_PROJECT_MAVEN_PASSWORD` with the variable names you have defined in the [Prerequisites](#prerequisites) section of this page.  
+    Do **NOT** directly set the username and password here, as it would allow anyone to take and use it!
 ///

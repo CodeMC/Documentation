@@ -23,7 +23,8 @@ Use the [Periodic Builds](#setup-periodic-builds) setup to avoid this.
 3. Click **Security** on the left-hand side.
 4. Under **API Token** press **Add new Token**, give the token a proper name and press **Generate**.
 5. Copy the token.
-6. Encode the token alongside your Username in the format `{username}:{token}` using a Base64 encoder (i.e. [base64encode.org](https://base64encode.org){ target="_blank" rel="nofollow" }).
+6. Encode the token alongside your Username in the format `{username}:{token}` with Base64, on your own computer: for example `printf '%s' '{username}:{token}' | base64` on Linux and macOS.  
+   Don't paste your token into online encoders: anyone who gets it can use your Jenkins account.
 7. Copy the generated Base64 code for later.
 
 After completing the above steps, head over to your Gitea/Forgejo repository and follow these steps.
@@ -32,7 +33,7 @@ After completing the above steps, head over to your Gitea/Forgejo repository and
 2. Press **Webhooks** on the left-hand side.
 3. Press the **Add Webhook** button and select :simple-gitea: **Gitea** (:simple-forgejo: **Forgejo** may also work).
 4. Add `https://ci.codemc.io/job/{username}/job/{project}/build` as the target URL.
-5. Under **Trigger on** either leave it at `push events` or chose `Custom events...` and choose the following:
+5. Under **Trigger on** either leave it at `push events` or choose `Custom events...` and choose the following:
     - `Pull request`
     - `Push`
 6. Under **Authorization-Header** put `Basic {code}` where `{code}` is the Base64-encoded text you've created previously.
@@ -52,7 +53,7 @@ If you don't need to have builds made when a commit is pushed, periodic builds c
     Please keep the frequency of polls to a reasonable number such as every 15 minutes (`H/15 * * * *`). Cron jobs that make excessive calls will be removed.
     
     /// tip
-    `H` should be used instead of `*` when defining a interval for the polling.
+    `H` should be used instead of `*` when defining an interval for the polling.
     
     Using `H` tells the CI to delay the poll should too many other polls already be run at the same time, reducing load on the CI in general.  
     Note that `H` is not a supported cron-job pattern and specific to the CI. Sites such as [crontab.guru]{ target="_blank" rel="nofollow" } will not support it.

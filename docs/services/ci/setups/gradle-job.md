@@ -1,6 +1,6 @@
 # Setup a Gradle Build Job
 
-This page will explain to you how to setup a build job for your Maven Project.
+This page will explain to you how to set up a build job for your Gradle Project.
 
 ## Creating the Job
 
@@ -26,8 +26,8 @@ We recommend to set the following settings for your project:
 ### :jenkins-timer: Triggers
 
 /// info | This is optional
-You can setup automatic Builds for GitHub, GitLab, or any other supported Repository Host.  
-Tutorials can be found in the [Integration Pages](../integrations/index.md) of this documenation.
+You can set up automatic Builds for GitHub, GitLab, or any other supported Repository Host.  
+Tutorials can be found in the [Integration Pages](../integrations/index.md) of this documentation.
 ///
 
 1. In the :jenkins-timer: **Triggers** Section, check **Poll SCM**
@@ -48,8 +48,8 @@ In order to build a project with JDK 8, you need to use a [workaround](../../../
 
 1. In the :jenkins-settings: **Build** Section, press the **Add build step** button and select **Invoke Gradle script** from the dropdown menu.
 2. Press the **Use Gradle Wrapper** Radio Button.
-4. Make sure **Make gradlew executable** is selected.
-5. Add your tasks in the **Tasks** field. Those are usually `clean build`, `clean shadowJar` or similar.
+3. Make sure **Make gradlew executable** is selected.
+4. Add your tasks in the **Tasks** field. Those are usually `clean build`, `clean shadowJar` or similar.
     - You can deploy your artifacts to the CodeMC Maven repository. A tutorial can be found [here](../../repository/deploy.md).
 
 ### :jenkins-post-build: Post-build Actions
