@@ -51,6 +51,10 @@ In case you already have a Build task, make sure that **Goals and options** incl
 ## Configure your Build files
 Once your Jenkins Project is ready can you update your `pom.xml`, `build.gradle` or `build.gradle.kts`, depending on the tool used.
 
+/// warning | Deprecated: shared repositories
+The shared repositories `maven-releases` and `maven-snapshots` (server ids `codemc-releases` and `codemc-snapshots`) are deprecated. Deployments to them keep working for now, but new and existing projects should deploy only to their own repository, `https://repo.codemc.io/repository/{username}/`, as shown below.
+///
+
 /// tab | :simple-apachemaven: pom.xml
 Add or update the following section to your `pom.xml` file:
 ```xml { .annotated title="pom.xml" }
