@@ -1,6 +1,6 @@
 {#-
-  Header like the navbar of codemc.io: logo and site name, then the site's links
-  (extra.site_nav), the search and, on small screens, the menu.
+  Header in the style of the codemc.io navbar: logo and site name, the top-level sections of the
+  documentation, a link back to the website (extra.site_link) and, on small screens, the menu.
   Based on Material's partials/header.html.
 -#}
 <header class="md-header md-header--shadow cm-header" data-md-component="header">
@@ -14,19 +14,15 @@
     </label>
     <a class="cm-header__title" href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}">{{ config.site_name }}</a>
     <ul class="cm-header__nav">
-      {% for link in config.extra.site_nav %}
-        <li><a href="{{ link.url }}"{% if link.url.startswith(config.site_url) %} class="cm-header__link--current"{% endif %}>{{ link.title }}</a></li>
+      {% for item in nav %}
+        {#- A section links to its first page (its index page). -#}
+        {% set ns = namespace(target=item) %}
+        {% for _ in range(3) %}
+          {% if not ns.target.url and ns.target.children %}{% set ns.target = ns.target.children | first %}{% endif %}
+        {% endfor %}
+        <li><a href="{{ ns.target.url | url }}"{% if item.active %} class="cm-header__link--active"{% endif %}>{{ item.title }}</a></li>
       {% endfor %}
+      <li><a href="{{ config.extra.site_link.url }}" class="cm-header__link--site">{% include ".icons/fontawesome/solid/arrow-left.svg" %} {{ config.extra.site_link.title }}</a></li>
     </ul>
-    {% if "material/search" in config.plugins %}
-      {% set search = config.plugins["material/search"] | attr("config") %}
-      {% if search.enabled %}
-        <label class="md-header__button md-icon cm-header__search" for="__search" title="{{ lang.t('search.placeholder') }}">
-          {% set icon = config.theme.icon.search or "material/magnify" %}
-          {% include ".icons/" ~ icon ~ ".svg" %}
-        </label>
-        {% include "partials/search.html" %}
-      {% endif %}
-    {% endif %}
   </nav>
 </header>

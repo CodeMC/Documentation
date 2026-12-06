@@ -71,8 +71,15 @@
   color: #bbbbbb;
 }
 
-.cm-header__search {
+.cm-header__nav a.cm-header__link--active {
   color: #00adb5;
+}
+
+.cm-header__link--site svg {
+  height: 0.85em;
+  width: 0.85em;
+  fill: currentColor;
+  vertical-align: -0.05em;
 }
 
 @media screen and (min-width: 60em) {
@@ -123,34 +130,6 @@
 
 .md-typeset .cm-footer__copyright a {
   color: inherit;
-}
-
-/* Search: an icon in the navbar, opening into a field when used. */
-@media screen and (min-width: 60em) {
-  .cm-header .md-search__inner {
-    width: 2.2rem;
-    transition: width 0.25s;
-  }
-
-  .cm-header .md-search__input::placeholder {
-    color: transparent;
-  }
-
-  [data-md-toggle="search"]:checked ~ .md-header .md-search__inner {
-    width: 23.4rem;
-  }
-
-  [data-md-toggle="search"]:checked ~ .md-header .md-search__input::placeholder {
-    color: var(--md-default-fg-color--light);
-  }
-
-  .cm-header .md-search__form {
-    background-color: transparent;
-  }
-
-  .cm-header .md-search__icon[for="__search"] {
-    color: #00adb5;
-  }
 }
 
 /* Headings like codemc.io. */
