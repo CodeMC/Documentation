@@ -47,7 +47,7 @@ not_in_nav: |
 
 theme:
   name: 'material'
-  # Overrides: the privacy notice and a GitHub link that doesn't query the GitHub API.
+  # Overrides: a GitHub link that doesn't query the GitHub API.
   custom_dir: theme
   # System fonts: nothing is loaded from Google Fonts.
   font: false
@@ -64,7 +64,6 @@ theme:
   - navigation.tabs.sticky
   - navigation.sections
   - navigation.indexes
-  - announce.dismiss
   icon:
     repo: octicons/mark-github-16
     admonition:
