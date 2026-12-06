@@ -2,7 +2,7 @@
 [discord]: https://discord.gg/AGcFMu6
 
 # Documentation
-A repository explaining how to make use of our Jenkins and Nexus instances. The documentation is hosted over Cloudflare Pages.
+A repository explaining how to make use of our Jenkins instance and Maven repository. The documentation is hosted over Cloudflare Pages.
 
 View documentation: [https://docs.codemc.io/](https://docs.codemc.io/)
 

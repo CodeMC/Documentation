@@ -48,7 +48,7 @@ In order to build a project with JDK 8, you need to use a [workaround](../../../
 
 1. In the :jenkins-settings: **Build** Section, set the path to your `pom.xml` in the **Root POM** field. This should usually just be `pom.xml`.
 2. Set your default maven goals in the **Goals and options** field.
-    - You can deploy your artifacts to the CodeMC Nexus. A tutorial can be found [here](../../nexus/deploy.md).
+    - You can deploy your artifacts to the CodeMC Maven repository. A tutorial can be found [here](../../repository/deploy.md).
 
 ### :jenkins-post-build: Post-build Actions
 

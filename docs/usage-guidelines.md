@@ -36,14 +36,14 @@ If the English documentation has been translated using an automated tool, it is 
 
 ## Reasonable Usage Limits
 
-CodeMC does not impose usage limits (rate limits) on most of its services. Where limits do exist, they are set to reasonable thresholds. To ensure that these generous limits remain in place and to avoid more restrictive measures, we request that users refrain from abusing these limits. This includes maintaining reasonable frequency in build submissions and uploads to the Nexus repository.
+CodeMC does not impose usage limits (rate limits) on most of its services. Where limits do exist, they are set to reasonable thresholds. To ensure that these generous limits remain in place and to avoid more restrictive measures, we request that users refrain from abusing these limits. This includes maintaining reasonable frequency in build submissions and uploads to the Maven repository.
 
 ## Punishments
 
 CodeMC reserves the right to impose penalties if it is determined that these guidelines have been violated. The following actions may be taken at our discretion:
 
-- Restriction of access to our Nexus and CI services.
-- Removal of builds and Nexus uploads.
+- Restriction of access to our Maven repository and CI services.
+- Removal of builds and uploaded artifacts.
 - Removal of your project(s).
 - Termination of your account(s).
 - Partial or complete suspension of access to our services.

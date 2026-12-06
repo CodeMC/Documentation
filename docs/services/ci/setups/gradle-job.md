@@ -50,7 +50,7 @@ In order to build a project with JDK 8, you need to use a [workaround](../../../
 2. Press the **Use Gradle Wrapper** Radio Button.
 4. Make sure **Make gradlew executable** is selected.
 5. Add your tasks in the **Tasks** field. Those are usually `clean build`, `clean shadowJar` or similar.
-    - You can deploy your artifacts to the CodeMC Nexus. A tutorial can be found [here](../../nexus/deploy.md).
+    - You can deploy your artifacts to the CodeMC Maven repository. A tutorial can be found [here](../../repository/deploy.md).
 
 ### :jenkins-post-build: Post-build Actions
 

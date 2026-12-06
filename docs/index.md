@@ -18,11 +18,11 @@ This site contains important pages around our CI site and how you can use it.
     
     Our CI Service allows you to build new jars for your project.
 
--   ### [Nexus Service](services/nexus/deploy.md)
+-   ### [Maven Repository](services/repository/index.md)
     
     ----
     
-    CodeMC offers a Nexus for you to deploy your projects towards, so that others can use them.
+    CodeMC offers a Maven repository for you to deploy your projects to, so that others can use them.
 
 -   ### [Usage Guidelines](usage-guidelines.md)
     
@@ -31,4 +31,10 @@ This site contains important pages around our CI site and how you can use it.
     We have specific rules and guidelines in place to keep a healthy ecosystem. Read them.
 
 </div>
+
+## Privacy
+
+This documentation uses no tracking cookies and loads nothing from third parties. See the
+[Privacy Policy](https://codemc.io/privacy/) and the [Cookie Policy](https://codemc.io/cookies/)
+of CodeMC.
 

@@ -1,10 +1,13 @@
 site_name: 'CodeMC Documentation'
-site_description: 'Official Wiki for the CodeMC Project'
-site_author: 'Gabrielle C. & Andre_601'
+site_description: 'Official documentation of CodeMC: free Jenkins CI and Maven repository hosting for open-source projects'
+site_author: 'Gabriele C. & Andre_601'
 
-copyright: |
-  &copy; <a href="https://ci.codemc.io">CodeMC.io</a>
-  
+copyright: >-
+  &copy; <a href="https://codemc.io">CodeMC</a> &middot;
+  <a href="https://codemc.io/privacy/">Privacy Policy</a> &middot;
+  <a href="https://codemc.io/cookies/">Cookie Policy</a> &middot;
+  <a href="mailto:info@codemc.io">info@codemc.io</a>
+
 docs_dir: docs/
 
 repo_name: CodeMC/Documentation
@@ -32,17 +35,22 @@ nav:
       - Setups:
         - Setup a Gradle Build Job: services/ci/setups/gradle-job.md
         - Setup a Maven Build Job: services/ci/setups/maven-job.md
-    - Nexus:
-      - services/nexus/index.md
-      - Deploy to Nexus: services/nexus/deploy.md
+    - Maven Repository:
+      - services/repository/index.md
+      - Deploy to the repository: services/repository/deploy.md
   - Usage Guidelines: usage-guidelines.md
 
-# Ignore /docs/jenkins/ paths. Those are the old pages that redirect to the new ones where possible.
+# Ignore /docs/jenkins/ and /docs/services/nexus/ paths. Those are the old pages that redirect to the new ones.
 not_in_nav: |
   /jenkins/*
+  /services/nexus/*
 
 theme:
   name: 'material'
+  # Overrides: the privacy notice and a GitHub link that doesn't query the GitHub API.
+  custom_dir: theme
+  # System fonts: nothing is loaded from Google Fonts.
+  font: false
   logo: 'assets/img/codemc_logo.png'
   favicon: 'assets/img/codemc_logo.png'
   palette:
@@ -56,6 +64,7 @@ theme:
   - navigation.tabs.sticky
   - navigation.sections
   - navigation.indexes
+  - announce.dismiss
   icon:
     repo: octicons/mark-github-16
     admonition:
@@ -76,17 +85,6 @@ extra_css:
   - 'assets/css/styling.css'
 
 extra:
-  consent:
-    title: Cookie Consent
-    description: >-
-      We use cookies to recognize your repeated visits and preferences, as well
-      as to measure the effectiveness of our wiki and whether users find what
-      they're searching for. With your consent, you're helong us to make our
-      wiki better.
-    actions:
-      - accept
-      - reject
-      - manage
   social:
     - icon: 'fontawesome/brands/github'
       link: 'https://github.com/CodeMC/Documentation'
